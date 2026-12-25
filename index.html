@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- e6a998.github.io top 20261225-21 -->
+<!-- e6a998.github.io top 20261225-22 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -187,6 +187,16 @@
   .latest-title { display: block; font-weight: 700; line-height: 1.5; }
   .latest-meta { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
   @media (max-width: 560px) { .latest { grid-template-columns: 1fr; } }
+
+  .latest-play { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+  .latest-play img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; display: block; }
+  .latest-play-icon {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 34px; text-shadow: 0 2px 12px rgba(0,0,0,.7);
+  }
+  .latest-card iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 8px; display: block; }
+  a.latest-title { color: inherit; text-decoration: none; }
+  a.latest-title:hover { color: var(--teal); }
 </style>
 </head>
 <body>
@@ -204,18 +214,18 @@
   <!-- latest:start -->
   <h2>最新</h2>
   <div class="latest">
-    <a class="latest-card" href="https://www.youtube.com/watch?v=7UCQNwq5p8I">
-      <img src="https://i.ytimg.com/vi/7UCQNwq5p8I/hqdefault.jpg" alt="" loading="lazy">
+    <div class="latest-card">
+      <button class="latest-play" type="button" data-vid="7UCQNwq5p8I" aria-label="⍟[short] - Remixを再生"><img src="https://i.ytimg.com/vi/7UCQNwq5p8I/hqdefault.jpg" alt="" loading="lazy"><span class="latest-play-icon" aria-hidden="true">▶</span></button>
       <span class="latest-label">音楽作品</span>
-      <span class="latest-title">⍟[short] - Remix</span>
+      <a class="latest-title" href="https://www.youtube.com/watch?v=7UCQNwq5p8I">⍟[short] - Remix</a>
       <span class="latest-meta">六花 ・ 2026-08-18</span>
-    </a>
-    <a class="latest-card" href="https://www.youtube.com/watch?v=l5kAEOZBNfI">
-      <img src="https://i.ytimg.com/vi/l5kAEOZBNfI/hqdefault.jpg" alt="" loading="lazy">
+    </div>
+    <div class="latest-card">
+      <button class="latest-play" type="button" data-vid="l5kAEOZBNfI" aria-label="模倣月報動画版 #33 2026年11月号を再生"><img src="https://i.ytimg.com/vi/l5kAEOZBNfI/hqdefault.jpg" alt="" loading="lazy"><span class="latest-play-icon" aria-hidden="true">▶</span></button>
       <span class="latest-label">非音楽作品</span>
-      <span class="latest-title">模倣月報動画版 #33 2026年11月号</span>
+      <a class="latest-title" href="https://www.youtube.com/watch?v=l5kAEOZBNfI">模倣月報動画版 #33 2026年11月号</a>
       <span class="latest-meta">橘 / 模倣月報 ・ 2026-12-13</span>
-    </a>
+    </div>
   </div>
   <!-- latest:end -->
 
@@ -276,5 +286,17 @@
 
   <footer>Illustration: <a href="https://x.com/teradesu923">Tation</a></footer>
 </main>
+
+<script>
+document.querySelectorAll(".latest-play").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + btn.dataset.vid + "?autoplay=1&rel=0";
+    f.allow = "accelerometer; autoplay; encrypted-media; picture-in-picture";
+    f.allowFullscreen = true;
+    btn.replaceWith(f);
+  });
+});
+</script>
 </body>
 </html>

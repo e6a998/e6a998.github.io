@@ -1,4 +1,4 @@
-# 版 20261225-2: 最新の音楽作品・非音楽作品をYouTube RSSと年表の❄行から取得してindex.htmlを更新する
+# 版 20261225-3: 最新の音楽作品・非音楽作品をYouTube RSSと年表の❄行から取得してindex.htmlを更新する
 import csv, html, io, re, urllib.request, xml.etree.ElementTree as ET
 from datetime import date
 from pathlib import Path
@@ -68,12 +68,14 @@ def pick(rss, nenpyo):
 
 def card(label, item):
     t, d, v, c = (html.escape(item[k]) for k in ("title", "date", "vid", "channel"))
-    return (f'    <a class="latest-card" href="https://www.youtube.com/watch?v={v}">\n'
-            f'      <img src="https://i.ytimg.com/vi/{v}/hqdefault.jpg" alt="" loading="lazy">\n'
+    return (f'    <div class="latest-card">\n'
+            f'      <button class="latest-play" type="button" data-vid="{v}" aria-label="{t}を再生">'
+            f'<img src="https://i.ytimg.com/vi/{v}/hqdefault.jpg" alt="" loading="lazy">'
+            f'<span class="latest-play-icon" aria-hidden="true">▶</span></button>\n'
             f'      <span class="latest-label">{label}</span>\n'
-            f'      <span class="latest-title">{t}</span>\n'
+            f'      <a class="latest-title" href="https://www.youtube.com/watch?v={v}">{t}</a>\n'
             f'      <span class="latest-meta">{c} ・ {d}</span>\n'
-            f'    </a>')
+            f'    </div>')
 
 music = pick(rss_latest(MUSIC_CH), nenpyo_latest(MUSIC_CATS))
 non_music = pick(rss_latest(NON_MUSIC_CH), nenpyo_latest(NON_MUSIC_CATS))
