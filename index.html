@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- e6a998.github.io top 20261225-20 -->
+<!-- e6a998.github.io top 20261225-21 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -175,6 +175,18 @@
   @media (prefers-reduced-motion: reduce) {
     .links a, .linklist a { transition: none; }
   }
+
+  .latest { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .latest-card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; overflow: hidden;
+  }
+  .latest-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; display: block; }
+  .latest-label { display: block; color: var(--teal); font-size: 12px; font-weight: 700; letter-spacing: .12em; margin: 12px 0 4px; }
+  .latest-title { display: block; font-weight: 700; line-height: 1.5; }
+  .latest-meta { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
+  @media (max-width: 560px) { .latest { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -188,6 +200,24 @@
     <p class="profile">2024年には「模倣月報」を主催として立ち上げたほか、Imitate Community Staffに就任し、「模倣年報」「第4回 Imitate Community 人気投票」「定型模倣選手権」では企画長を担当。</p>
     <p class="profile">現在はすべあな界隈年表モデレーター、定期プレラ運営委員も担当。</p>
   </header>
+
+  <!-- latest:start -->
+  <h2>最新</h2>
+  <div class="latest">
+    <a class="latest-card" href="https://www.youtube.com/watch?v=7UCQNwq5p8I">
+      <img src="https://i.ytimg.com/vi/7UCQNwq5p8I/hqdefault.jpg" alt="" loading="lazy">
+      <span class="latest-label">音楽作品</span>
+      <span class="latest-title">⍟[short] - Remix</span>
+      <span class="latest-meta">六花 ・ 2026-08-18</span>
+    </a>
+    <a class="latest-card" href="https://www.youtube.com/watch?v=l5kAEOZBNfI">
+      <img src="https://i.ytimg.com/vi/l5kAEOZBNfI/hqdefault.jpg" alt="" loading="lazy">
+      <span class="latest-label">非音楽作品</span>
+      <span class="latest-title">模倣月報動画版 #33 2026年11月号</span>
+      <span class="latest-meta">橘 / 模倣月報 ・ 2026-12-13</span>
+    </a>
+  </div>
+  <!-- latest:end -->
 
   <h2>界隈関係</h2>
   <div class="works">
