@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- e6a998.github.io top 20261225-8 -->
+<!-- e6a998.github.io top 20261225-12 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -62,6 +62,12 @@
     margin-left: 10px;
     white-space: nowrap;
   }
+  .profile {
+    color: var(--muted);
+    line-height: 1.9;
+    margin: 0;
+    max-width: 840px;
+  }
   h2 {
     font-size: 17px;
     letter-spacing: .12em;
@@ -106,6 +112,37 @@
   .links a:hover { background: var(--card-hover); border-color: var(--teal); }
   .links a.primary:hover { background: var(--mint); border-color: var(--mint); }
   .links a:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+  .linklist {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .linklist a {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: var(--text);
+    text-decoration: none;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .linklist a:hover { background: var(--card-hover); border-color: var(--teal); }
+  .linklist a:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+  .linklist .service {
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    min-width: 74px;
+  }
+  .linklist .name { font-weight: 700; line-height: 1.5; }
+  .linklist .handle { color: var(--muted); font-size: 13px; }
   footer {
     color: var(--muted);
     font-size: 12px;
@@ -116,6 +153,7 @@
   footer a { color: inherit; }
   @media (max-width: 760px) {
     .works { grid-template-columns: 1fr; }
+    .linklist { grid-template-columns: 1fr; }
     .works.single { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
@@ -130,7 +168,7 @@
     .work { padding: 18px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .links a { transition: none; }
+    .links a, .linklist a { transition: none; }
   }
 </style>
 </head>
@@ -141,6 +179,7 @@
 
   <header>
     <h1>橘六花<span class="en">Tachibana Ricca</span></h1>
+    <p class="profile">2022年よりすべあな界隈での暗号解読活動を開始。当初は暗号解読を主な活動としていたが、2023年10月から「全て彩の所為です。」として模倣作曲活動を始める。2024年には「模倣月報」を主催として立ち上げたほか、Imitate Community Staffに就任し、「模倣年報」「第4回 Imitate Community 人気投票」「定型模倣選手権」では企画長を担当。現在はすべあな界隈年表モデレーター、定期プレラ運営委員も担当。</p>
   </header>
 
   <h2>界隈関係</h2>
@@ -155,7 +194,7 @@
     </section>
 
     <section class="work">
-      <h3>模倣週報 生データ</h3>
+      <h3>模倣週報</h3>
       <p class="desc">すべあな界隈に関するデータを毎週公表します。</p>
       <div class="links">
         <a class="primary" href="mohou-weekly/">開く</a>
@@ -165,9 +204,10 @@
 
     <section class="work">
       <h3>模倣月報</h3>
-      <p class="desc">すべあな界隈の月刊ランキング・統計。スプレッドシート版への案内です。</p>
+      <p class="desc">すべあな界隈の月刊ランキング・統計。</p>
       <div class="links">
         <a class="primary" href="mohou-monthly/">開く</a>
+        <a href="https://www.youtube.com/playlist?list=PLJ0gC9oDzCVQ9nxBGiLUZ53dG4CZPF4yK">動画版</a>
         <a href="https://github.com/e6a998/mohou-monthly">GitHub</a>
       </div>
     </section>
@@ -185,9 +225,19 @@
     </section>
   </div>
 
-  <footer>
-    <a href="https://github.com/e6a998">GitHub: e6a998</a>
-  </footer>
+  <h2>リンク</h2>
+  <ul class="linklist">
+    <li><a href="https://www.youtube.com/@e6a998"><span class="service">YouTube</span><span class="name">橘 / 模倣月報</span><span class="handle">メイン</span></a></li>
+    <li><a href="https://www.youtube.com/channel/UC_cFMXV9ROE1Vngy2OIEJPg"><span class="service">YouTube</span><span class="name">六花</span><span class="handle">サブ</span></a></li>
+    <li><a href="https://www.youtube.com/@_colourfulness_"><span class="service">YouTube</span><span class="name">全て彩の所為です。</span><span class="handle">模倣アカウント</span></a></li>
+    <li><a href="https://www.youtube.com/playlist?list=PLJ0gC9oDzCVQsNgrLmCYRx4nDyKttZ9oO"><span class="service">YouTube</span><span class="name">作品集</span></a></li>
+    <li><a href="https://x.com/tach_bana_"><span class="service">X</span><span class="name">@tach_bana_</span></a></li>
+    <li><a href="https://note.com/tach_bana_"><span class="service">note</span><span class="name">@tach_bana_</span></a></li>
+    <li><a href="https://space.bilibili.com/3546654001072520"><span class="service">bilibili</span><span class="name">橘六花_Ricca</span></a></li>
+    <li><a href="https://github.com/e6a998"><span class="service">GitHub</span><span class="name">e6a998</span></a></li>
+  </ul>
+
+  <footer>Illustration: <a href="https://x.com/teradesu923">Tation</a></footer>
 </main>
 </body>
 </html>
