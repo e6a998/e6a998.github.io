@@ -1,6 +1,6 @@
-# 版 20261225-3: 最新の音楽作品・非音楽作品をYouTube RSSと年表の❄行から取得してindex.htmlを更新する
+# 版 20261225-4: 最新の音楽作品・非音楽作品をYouTube RSSと年表の❄行から取得してindex.htmlを更新する
 import csv, html, io, re, urllib.request, xml.etree.ElementTree as ET
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
@@ -27,9 +27,25 @@ def rss_latest(channel_ids):
                 best = item
     return best
 
+def exact_datetime(vid):
+    """動画ページから正確な公開日時（JST）を取る。取れなければNone。"""
+    try:
+        req = urllib.request.Request(
+            f"https://www.youtube.com/watch?v={vid}",
+            headers={"User-Agent": "Mozilla/5.0"})
+        page = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+        m = re.search(r'"publishDate":"([^"]+)"', page)
+        if m:
+            dt = datetime.fromisoformat(m.group(1))
+            return dt.astimezone(timezone(timedelta(hours=9)))
+    except Exception:
+        pass
+    return None
+
 def nenpyo_latest(cats):
-    """年表のバッジ欄に❄が付いた合作行（自分の名義以外）の最新。日付空欄は直前の日付行で近似。"""
-    best = None
+    """年表のバッジ欄に❄が付いた合作行（自分の名義以外）の最新。
+    日付空欄は直前の日付行で近似し、上位候補は動画ページの公開日時で確定する。"""
+    candidates = []
     today = date.today()
     for year in (today.year - 1, today.year, today.year + 1):
         gid = NENPYO_GIDS.get(year)
@@ -55,14 +71,27 @@ def nenpyo_latest(cats):
             vm = re.search(r"(?:v=|youtu\.be/|/live/|/shorts/)([\w-]{11})", link)
             if not vm or last_date > today.isoformat():
                 continue
-            item = {"title": title.strip(), "date": last_date,
-                    "vid": vm.group(1), "channel": author.strip()}
-            if best is None or item["date"] >= best["date"]:
-                best = item
+            candidates.append({"title": title.strip(), "date": last_date,
+                               "vid": vm.group(1), "channel": author.strip()})
+    if not candidates:
+        return None
+    candidates.sort(key=lambda x: x["date"])
+    best = None
+    for item in candidates[-8:]:
+        dt = exact_datetime(item["vid"])
+        if dt:
+            item["date"] = dt.date().isoformat()
+            item["dt"] = dt.isoformat()
+        if best is None or item.get("dt", item["date"]) >= best.get("dt", best["date"]):
+            best = item
     return best
 
 def pick(rss, nenpyo):
-    if nenpyo and (rss is None or nenpyo["date"] > rss["date"]):
+    if rss and "dt" not in rss:
+        dt = exact_datetime(rss["vid"])
+        if dt:
+            rss["dt"] = dt.isoformat()
+    if nenpyo and (rss is None or nenpyo.get("dt", nenpyo["date"]) > rss.get("dt", rss["date"])):
         return nenpyo
     return rss
 
