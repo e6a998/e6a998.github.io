@@ -88,6 +88,8 @@
     gap: 12px;
   }
   .works.single { grid-template-columns: minmax(0, 460px); }
+  .works.two { grid-template-columns: repeat(2, 1fr); }
+  .work.accent { border-color: var(--teal, #2dd4bf); background: #24302e; }
   .work {
     background: var(--card);
     border: 1px solid var(--border);
@@ -157,7 +159,7 @@
   }
   footer a { color: inherit; }
   @media (max-width: 760px) {
-    .works { grid-template-columns: 1fr; }
+    .works, .works.two { grid-template-columns: 1fr; }
     .linklist { grid-template-columns: 1fr; }
     .works.single { grid-template-columns: 1fr; }
   }
@@ -215,10 +217,10 @@
   <h2>最新</h2>
   <div class="latest">
     <div class="latest-card">
-      <button class="latest-play" type="button" data-vid="7UCQNwq5p8I" aria-label="⍟[short] - Remixを再生"><img src="https://i.ytimg.com/vi/7UCQNwq5p8I/hqdefault.jpg" alt="" loading="lazy"><span class="latest-play-icon" aria-hidden="true">▶</span></button>
+      <button class="latest-play" type="button" data-vid="Za_EgJhDUdU" aria-label="00[short]を再生"><img src="https://i.ytimg.com/vi/Za_EgJhDUdU/hqdefault.jpg" alt="" loading="lazy"><span class="latest-play-icon" aria-hidden="true">▶</span></button>
       <span class="latest-label">音楽作品</span>
-      <a class="latest-title" href="https://www.youtube.com/watch?v=7UCQNwq5p8I">⍟[short] - Remix</a>
-      <span class="latest-meta">六花 ・ 2026-08-18</span>
+      <a class="latest-title" href="https://www.youtube.com/watch?v=Za_EgJhDUdU">00[short]</a>
+      <span class="latest-meta">全てお米の所為です。 ・ 2026-08-18</span>
     </div>
     <div class="latest-card">
       <button class="latest-play" type="button" data-vid="l5kAEOZBNfI" aria-label="模倣月報動画版 #33 2026年11月号を再生"><img src="https://i.ytimg.com/vi/l5kAEOZBNfI/hqdefault.jpg" alt="" loading="lazy"><span class="latest-play-icon" aria-hidden="true">▶</span></button>
@@ -229,48 +231,61 @@
   </div>
   <!-- latest:end -->
 
-  <h2>界隈関係</h2>
-  <div class="works">
+  <h2>創作</h2>
+  <div class="works two">
     <section class="work">
-      <h3>LUFS測定</h3>
-      <p class="desc">音声・動画ファイルのLUFS測定ツールです。-14 LUFSに合わせる機能もついています。</p>
-      <div class="links">
-        <a class="primary" href="lufs-meter/">開く</a>
-        <a href="https://github.com/e6a998/lufs-meter">GitHub</a>
-      </div>
+      <h3>作品リスト</h3>
+      <p class="desc">作曲作品の一覧です。素材の配布先と利用規約もこちらにあります。</p>
+      <p class="links"><a class="primary" href="https://www.youtube.com/playlist?list=PLJ0gC9oDzCVQsNgrLmCYRx4nDyKttZ9oO">再生リストを開く</a> <a href="https://drive.google.com/drive/folders/1O9rNXqDCrWEWlMoNXI1w5HpN05jaIjDG">素材配布</a> <a href="works/">利用規約</a></p>
     </section>
-
     <section class="work">
-      <h3>模倣週報</h3>
-      <p class="desc">すべあな界隈に関するデータを毎週公表します。</p>
-      <div class="links">
-        <a class="primary" href="mohou-weekly/">開く</a>
-        <a href="https://github.com/e6a998/mohou-weekly">GitHub</a>
-      </div>
-    </section>
-
-    <section class="work">
-      <h3>模倣月報</h3>
-      <p class="desc">すべあな界隈の月刊ランキング・統計。</p>
-      <div class="links">
-        <a class="primary" href="mohou-monthly/">開く</a>
-        <a href="https://www.youtube.com/playlist?list=PLJ0gC9oDzCVQ9nxBGiLUZ53dG4CZPF4yK">動画版</a>
-        <a href="https://github.com/e6a998/mohou-monthly">GitHub</a>
-      </div>
+      <h3>代理資料</h3>
+      <p class="desc">橘六花のキャラクター設定です。</p>
+      <p class="links"><a class="primary" href="character/">開く</a></p>
     </section>
   </div>
 
-  <h2 class="other">界隈以外</h2>
-  <div class="works single">
+  <h2>記録と運営</h2>
+  <div class="works two">
     <section class="work">
-      <h3>区間アキネーター</h3>
-      <p class="desc">隣り合う2駅の区間を思い浮かべてください。質問に答えると当てにいきます。</p>
-      <div class="links">
-        <a class="primary" href="station-akinator/">開く</a>
-        <a href="https://github.com/e6a998/station-akinator">GitHub</a>
-      </div>
-    </section>
+          <h3>模倣週報</h3>
+          <p class="desc">すべあな界隈に関するデータを毎週公表します。</p>
+          <div class="links">
+            <a class="primary" href="mohou-weekly/">開く</a>
+            <a href="https://github.com/e6a998/mohou-weekly">GitHub</a>
+          </div>
+        </section>
+    <section class="work">
+          <h3>模倣月報</h3>
+          <p class="desc">すべあな界隈の月刊ランキング・統計。</p>
+          <div class="links">
+            <a class="primary" href="mohou-monthly/">開く</a>
+            <a href="https://www.youtube.com/playlist?list=PLJ0gC9oDzCVQ9nxBGiLUZ53dG4CZPF4yK">動画版</a>
+            <a href="https://github.com/e6a998/mohou-monthly">GitHub</a>
+          </div>
+        </section>
   </div>
+
+  <h2>ツール</h2>
+  <div class="works two">
+    <section class="work">
+          <h3>LUFS測定</h3>
+          <p class="desc">音声・動画ファイルのLUFS測定ツールです。-14 LUFSに合わせる機能もついています。</p>
+          <div class="links">
+            <a class="primary" href="lufs-meter/">開く</a>
+            <a href="https://github.com/e6a998/lufs-meter">GitHub</a>
+          </div>
+        </section>
+    <section class="work">
+          <h3>区間アキネーター</h3>
+          <p class="desc">隣り合う2駅の区間を思い浮かべてください。質問に答えると当てにいきます。</p>
+          <div class="links">
+            <a class="primary" href="station-akinator/">開く</a>
+            <a href="https://github.com/e6a998/station-akinator">GitHub</a>
+          </div>
+        </section>
+  </div>
+
 
   <h2>リンク</h2>
   <ul class="linklist">
