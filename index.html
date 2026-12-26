@@ -99,8 +99,8 @@
     flex-direction: column;
   }
   .work h3 { font-size: 20px; margin: 0; line-height: 1.4; }
-  .desc { color: var(--muted); line-height: 1.75; margin: 10px 0 18px; flex: 1; height: 3.5em; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .desc { color: var(--muted); line-height: 1.75; margin: 10px 0 18px; flex: 1; min-height: 3.5em; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
   .links a {
     text-decoration: none;
     border: 1.5px solid var(--border);
@@ -236,12 +236,12 @@
     <section class="work">
       <h3>作品リスト</h3>
       <p class="desc">作曲作品の一覧です。殆どの作品について二次創作用の素材も配布しております。</p>
-      <p class="links"><a class="primary" href="https://www.youtube.com/playlist?list=PLJ0gC9oDzCVQsNgrLmCYRx4nDyKttZ9oO">再生リストを開く</a> <a href="works/">素材配布・利用規約</a></p>
+      <div class="links"><a class="primary" href="https://www.youtube.com/playlist?list=PLJ0gC9oDzCVQsNgrLmCYRx4nDyKttZ9oO">再生リストを開く</a> <a href="works/">素材配布・利用規約</a></div>
     </section>
     <section class="work">
       <h3>代理資料</h3>
       <p class="desc">代理キャラクターである橘六花のキャラクター設定です。</p>
-      <p class="links"><a class="primary" href="character/">開く</a></p>
+      <div class="links"><a class="primary" href="character/">開く</a></div>
     </section>
   </div>
 
