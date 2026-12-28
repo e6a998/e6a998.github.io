@@ -199,6 +199,11 @@
   .latest-card iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 8px; display: block; }
   a.latest-title { color: inherit; text-decoration: none; }
   a.latest-title:hover { color: var(--teal); }
+
+  .work { position: relative; }
+  .work .links a.primary::after { content: ""; position: absolute; inset: 0; }
+  .work .links a:not(.primary) { position: relative; z-index: 1; }
+  .work:hover { border-color: #2dd4bf; }
 </style>
 </head>
 <body>
@@ -235,12 +240,12 @@
   <div class="works two">
     <section class="work">
       <h3>作品リスト</h3>
-      <p class="desc">作曲作品の一覧です。殆どの作品について二次創作用の素材も配布しております。</p>
+      <p class="desc">作曲作品の一覧と、二次創作用の素材配布。</p>
       <div class="links"><a class="primary" href="https://www.youtube.com/playlist?list=PLJ0gC9oDzCVQsNgrLmCYRx4nDyKttZ9oO">再生リストを開く</a> <a href="works/">素材配布・利用規約</a></div>
     </section>
     <section class="work">
       <h3>代理資料</h3>
-      <p class="desc">代理キャラクターである橘六花のキャラクター設定です。</p>
+      <p class="desc">代理キャラクター橘六花の設定資料。</p>
       <div class="links"><a class="primary" href="character/">開く</a></div>
     </section>
   </div>
@@ -249,7 +254,7 @@
   <div class="works two">
     <section class="work">
           <h3>模倣週報</h3>
-          <p class="desc">すべあな界隈に関するデータを毎週公表します。</p>
+          <p class="desc">すべあな界隈のデータを毎週公表。</p>
           <div class="links">
             <a class="primary" href="mohou-weekly/">開く</a>
             <a href="https://github.com/e6a998/mohou-weekly">GitHub</a>
@@ -270,7 +275,7 @@
   <div class="works two">
     <section class="work">
           <h3>LUFS測定</h3>
-          <p class="desc">音声・動画ファイルのLUFS測定ツール。-14 LUFS調整機能付き。</p>
+          <p class="desc">LUFS測定と-14 LUFS調整。</p>
           <div class="links">
             <a class="primary" href="lufs-meter/">開く</a>
             <a href="https://github.com/e6a998/lufs-meter">GitHub</a>
@@ -278,7 +283,7 @@
         </section>
     <section class="work">
           <h3>Scratch録画ツール(β)</h3>
-          <p class="desc">Scratch作品をブラウザで録画してmp4動画にします。ターボモード対応。挙動が不安定のためβ版です。</p>
+          <p class="desc">Scratch作品をmp4に録画（β版）。</p>
           <div class="links">
             <a class="primary" href="scratch-video/">開く</a>
             <a href="https://github.com/e6a998/scratch-video">GitHub</a>
@@ -286,7 +291,7 @@
         </section>
     <section class="work">
           <h3>区間アキネーター</h3>
-          <p class="desc">隣り合う2駅の区間を思い浮かべてください。質問に答えると当てにいきます。</p>
+          <p class="desc">質問に答えると、思い浮かべた駅区間を当てます。</p>
           <div class="links">
             <a class="primary" href="station-akinator/">開く</a>
             <a href="https://github.com/e6a998/station-akinator">GitHub</a>
@@ -294,7 +299,7 @@
         </section>
     <section class="work">
           <h3>裏文字エディタ</h3>
-          <p class="desc">『裏』の字幕を再現するための専用アプリです。</p>
+          <p class="desc">『裏』の字幕を再現する専用アプリ。</p>
           <div class="links">
             <a class="primary" href="ura-moji-editor/">開く</a>
             <a href="https://github.com/e6a998/ura-moji-editor">GitHub</a>
